@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root, .dark, .light {
+        /* CSS змінні для палітри Material You будуть встановлені динамічно через JS */
+    }
+
+    body {
+        background-color: hsl(var(--color-background));
+        color: hsl(var(--color-onSurface));
+        @apply font-sans antialiased;
+    }
+
+    /* Стилізація скролбарів */
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: hsl(var(--color-outline) / 0.5);
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: hsl(var(--color-outline));
+    }
+}
+
+@layer components {
+    /* Базовий стиль для панелей та карток */
+    .pane {
+      background-color: hsl(var(--color-surfaceContainerLow));
+      border: 1px solid hsl(var(--color-outlineVariant) / 0.5);
+      @apply rounded-3xl;
+    }
+
+    /* --- СТИЛІ МОДАЛЬНИХ ВІКОН --- */
+    .dialog-backdrop {
+        @apply fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in;
+    }
+
+    .dialog-pane {
+        @apply bg-surfaceContainer border border-outlineVariant shadow-2xl rounded-3xl w-full max-h-[90vh] flex flex-col animate-scale-in;
+    }
+
+
+    /* --- ОНОВЛЕНІ СТИЛІ КНОПОК В СТИЛІ MATERIAL 3 --- */
+    .btn {
+        @apply px-6 h-10 rounded-full text-sm font-medium flex items-center justify-center gap-2 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-4 relative overflow-hidden;
+    }
+    
+    /* State Layer для hover/focus/active */
+    .btn::after {
+        content: '';
+        @apply absolute inset-0 bg-current opacity-0 transition-opacity duration-200;
+    }
+    .btn:hover::after {
+        opacity: var(--state-hover-opacity);
+    }
+    .btn:focus-visible::after {
+        opacity: var(--state-focus-opacity);
+    }
+    .btn:active::after {
+        opacity: var(--state-pressed-opacity);
+    }
+
+    /* Filled Button (Основна) */
+    .btn-filled {
+        @apply btn bg-primary text-onPrimary shadow-sm hover:shadow-md focus-visible:ring-primary/30;
+    }
+    
+    /* Tonal Button (Додаткова) */
+    .btn-tonal {
+        @apply btn bg-secondaryContainer text-onSecondaryContainer focus-visible:ring-primary/30;
+    }
+    
+    /* Outlined Button (Вторинна) */
+    .btn-outlined {
+        @apply btn bg-transparent text-primary border border-outline focus-visible:ring-primary/30;
+    }
+    
+    /* Text Button (Текстова) */
+    .btn-text {
+        @apply btn text-primary;
+    }
+
+    /* Filled Danger Button */
+    .btn-danger {
+        @apply btn bg-error text-onError shadow-sm hover:shadow-md focus-visible:ring-error/30;
+    }
+
+    /* --- ОНОВЛЕНІ СТИЛІ ПОЛІВ ВВОДУ --- */
+    .input-base {
+        @apply w-full h-14 px-4 rounded-lg bg-surfaceContainer border border-outline text-onSurface placeholder:text-onSurfaceVariant focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors;
+    }
+}

@@ -1,0 +1,34 @@
+appId: com.yourcompany.servicecenter
+productName: Сервісний Центр
+copyright: Copyright © 2025 Your Name
+
+publish:
+  provider: github
+  owner: Timeliferv
+  repo: service_app
+  releaseType: draft 
+
+files:
+  - from: build
+    to: build
+  - main.js
+  - preload.js
+  - package.json
+
+extraMetadata:
+  main: main.js
+
+win:
+  target: nsis
+  icon: public/favicon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Сервісний Центр
+  uninstallDisplayName: Сервісний Центр
+  installerIcon: public/favicon.ico
+  uninstallerIcon: public/favicon.ico
